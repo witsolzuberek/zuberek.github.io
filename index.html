@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Giełda Żuberkowa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1e1e1e;
+            color: #fff;
+            text-align: center;
+            padding: 40px;
+        }
+        .box {
+            background: #2c2c2c;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            min-width: 300px;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .green { color: #4caf50; }
+        .red { color: #f44336; }
+    </style>
+</head>
+<body>
+
+<h1>🦬 Giełda Żuberkowa</h1>
+
+<div class="box">
+    <p>💰 Gotówka: <span id="cash">1000</span> zł</p>
+    <p>📦 Żuberki: <span id="stocks">0</span></p>
+    <p>📈 Cena Żuberka: 
+        <span id="price" class="green">50</span> zł
+    </p>
+
+    <button onclick="buy()">Kup</button>
+    <button onclick="sell()">Sprzedaj</button>
+    <button onclick="nextDay()">Następny dzień</button>
+
+    <p id="info"></p>
+</div>
+
+<script>
+    let cash = 1000;
+    let stocks = 0;
+    let price = 50;
+
+    function updateUI() {
+        document.getElementById("cash").textContent = cash;
+        document.getElementById("stocks").textContent = stocks;
+        const priceEl = document.getElementById("price");
+        priceEl.textContent = price;
+
+        priceEl.className = price >= 50 ? "green" : "red";
+    }
+
+    function buy() {
+        if (cash >= price) {
+            cash -= price;
+            stocks++;
+            info("Kupiłeś Żuberka 🦬");
+        } else {
+            info("Nie masz kasy 😢");
+        }
+        updateUI();
+    }
+
+    function sell() {
+        if (stocks > 0) {
+            stocks--;
+            cash += price;
+            info("Sprzedałeś Żuberka 💸");
+        } else {
+            info("Nie masz Żuberków 🤷");
+        }
+        updateUI();
+    }
+
+    function nextDay() {
+        let change = Math.floor(Math.random() * 21) - 10;
+        price += change;
+        if (price < 1) price = 1;
+        info("Nowy dzień na giełdzie 📊");
+        updateUI();
+    }
+
+    function info(text) {
+        document.getElementById("info").textContent = text;
+    }
+
+    updateUI();
+</script>
+
+</body>
+</html>
